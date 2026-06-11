@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Data files
+*.json
+
+# Environment
+.env
+.venv/
+env/
+
+# VS Code
+.vscode/
