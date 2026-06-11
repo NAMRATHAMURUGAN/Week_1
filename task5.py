@@ -6,86 +6,66 @@ class Book:
         self.author = author
         self.is_checked_out = False
 
-    def __str__(self):
-        status = "Checked Out" if self.is_checked_out else "Available"
-        return f"{self.title} by {self.author} - {status}"
-
-
 class Library:
     def __init__(self):
-        self.books = []
+        self.books = {}
 
-    def add_book(self, book):
-        self.books.append(book)
-        print(f"✅ '{book.title}' added to library.")
+    def add_book(self, title, author):
+        if title in self.books:
+            print(f"'{title}' is already in the library catalog.")
+        else:
+            self.books[title] = Book(title, author)
+            print(f"Successfully added '{title}' to the library.")
 
     def checkout_book(self, title):
-        for book in self.books:
-            if book.title.lower() == title.lower():
-                if book.is_checked_out:
-                    print("⚠️ Book not available (already checked out).")
-                else:
-                    book.is_checked_out = True
-                    print(f"📖 You checked out '{book.title}'.")
-                return
-        print("❌ Book not found in library.")
+        if title not in self.books:
+            print(f"Error: '{title}' is not available in this library.")
+            return
+        
+        book = self.books[title]
+        if book.is_checked_out:
+            print(f"Book not available: '{title}' is already checked out.")
+        else:
+            book.is_checked_out = True
+            print(f"Successfully checked out '{title}'.")
 
     def return_book(self, title):
-        for book in self.books:
-            if book.title.lower() == title.lower():
-                if not book.is_checked_out:
-                    print("⚠️ Book was not checked out.")
-                else:
-                    book.is_checked_out = False
-                    print(f"🔄 You returned '{book.title}'.")
-                return
-        print("❌ Book not found in library.")
+        if title not in self.books:
+            print(f"Error: '{title}' does not belong to this library system.")
+            return
+        
+        book = self.books[title]
+        if not book.is_checked_out:
+            print(f"'{title}' was not checked out.")
+        else:
+            book.is_checked_out = False
+            print(f"Successfully returned '{title}'.")
 
     def display_books(self):
+        print("\n===== Library Catalog =====")
         if not self.books:
-            print("📂 Library is empty.")
-        else:
-            print("\n--- Library Collection ---")
-            for book in self.books:
-                print(book)
-
-
-def main():
-    library = Library()
-
-    while True:
-        print("\n=== Library Menu ===")
-        print("1. Add Book")
-        print("2. Checkout Book")
-        print("3. Return Book")
-        print("4. Display Books")
-        print("5. Exit")
-
-        choice = input("Enter choice: ")
-
-        if choice == "1":
-            title = input("Enter book title: ")
-            author = input("Enter author name: ")
-            library.add_book(Book(title, author))
-
-        elif choice == "2":
-            title = input("Enter book title to checkout: ")
-            library.checkout_book(title)
-
-        elif choice == "3":
-            title = input("Enter book title to return: ")
-            library.return_book(title)
-
-        elif choice == "4":
-            library.display_books()
-
-        elif choice == "5":
-            print("👋 Exiting Library System. Goodbye!")
-            break
-
-        else:
-            print("⚠️ Invalid choice. Try again.")
+            print("The library is currently empty.")
+            return
+            
+        for title, book in self.books.items():
+            status = "Checked Out" if book.is_checked_out else "Available"
+            print(f"Building: {book.title} | Author: {book.author} | Status: [{status}]")
+        print("===========================\n")
 
 
 if __name__ == "__main__":
-    main()
+    my_library = Library()
+    
+    my_library.add_book("The Hobbit", "J.R.R. Tolkien")
+    my_library.add_book("1984", "George Orwell")
+    
+    my_library.display_books()
+    
+    my_library.checkout_book("1984")
+    my_library.checkout_book("1984")
+    
+    my_library.display_books()
+    
+    my_library.return_book("1984")
+    
+    my_library.display_books()
